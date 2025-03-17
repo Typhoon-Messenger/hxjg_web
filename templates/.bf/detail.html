@@ -1,0 +1,110 @@
+{% load static %}<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>BLOG</title>
+    <Link rel="stylesheet" href="{% static 'css/bt5/bootstrap.min.css' %}">
+    <Link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <Link rel="stylesheet" href="{% static 'css/wangEditor/style.css' %}">
+    <script src="{% static 'js/bt5/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/bt5/popper.min.js' %}"></script>
+    <script src="{% static 'js/wangEditor/index.js' %}"></script>
+</head>
+
+<body>
+    <header class="p-3 text-bg-light border-bottom mb-3">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+                    <img src="{% static 'image/logo.png' %}" height="40">
+                </a>
+
+                <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                    <li><a href="#" class="nav-link px-2 text-secondary">首页</a></li>
+                    <li><a href="#" class="nav-link px-2 text-secondary">发布成果</a></li>
+                </ul>
+
+                <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
+                    <input type="search" class="form-control" placeholder="搜索..." aria-label="Search">
+                </form>
+
+                <div class="text-end">
+                    <button type="button" class="btn btn-outline-primary me-2">登录</button>
+                    <button type="button" class="btn btn-primary">注册</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container bg-white p-3 rounded">
+        <h1>孝昌县河山村村庄规划</h1>
+        <hr>
+        <div class="mt-2">
+            <img src="{% static 'image/logo.png' %}" alt="" height="25" width="25" class="rounded-circle">
+            <span class="ms-2">华夏建规工作室</span>
+            <span class="ms-2">于</span>
+            <span class="ms-2">2022年3月5日14:26:48</span>
+            <span class="ms-2">发布</span>
+        </div>
+        <hr>
+        <div class="py-2">
+            河山村位于小河镇西南部，2017年由原红河村、大山村2个村合并而成。距镇区1.7公里、G4高速小河收费站2公里。
+            东与菜联村隔环悟河相望，西北与河西村村接壤，南与卫店镇三湾村毗连。
+            小卫线贯穿村庄。全村总户数1051户，总人口3520人。
+            下辖14个村民小组，9个自然湾，国土面积4.4平方千米，其中耕地面积4370亩。
+            主要发展农作物为水稻、花生等，主要经济来源以外出务工为主。
+            主要产业有光伏发电、红源养殖等专业基地。2022年村集体经济收入32万元。
+        </div>
+        <hr>
+        <div class="mt-3">
+            <h3>评论数量（0）</h3>
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="mt-3">
+                    <input type="text" class="form-control" placeholder="请输入评论内容" name="text">
+                </div>
+                <div class="text-end mt-3">
+                    <button class="btn btn-primary">评论</button>
+                </div>
+            </form>
+        </div>
+        <div class="mt-3">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item mb-0.1">
+                    <div class="d-flex justify-content-between">
+                        <div class="user-info">
+                            <img src="{% static 'image/logo.png' %}" alt="" height="40" width="40"
+                                class="rounded-circle">
+                            <span class="ms-1">
+                                刘雄
+                            </span>
+                        </div>
+                        <div class="create-time" style="line-height: 50px;">
+                            2025年3月5日15:57:44
+                        </div>
+                    </div>
+                    <div class="ms-2">你好，这是一条评论，用于测试页面的展示...</div>
+                </li>
+                <li class="list-group-item mb-0.1">
+                    <div class="d-flex justify-content-between">
+                        <div class="user-info">
+                            <img src="{% static 'image/logo.png' %}" alt="" height="40" width="40"
+                                class="rounded-circle">
+                            <span class="ms-1">
+                                杨亨
+                            </span>
+                        </div>
+                        <div class="create-time" style="line-height: 50px;">
+                            2025年3月5日15:57:44
+                        </div>
+                    </div>
+                    <div class="ms-2">你好，这是一条评论，用于测试页面的展示...</div>
+                </li>
+                
+            </ul>
+
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<p class="fs-2 text-center">- 华夏建规工作室 -</p>
+<div class="row row-cols-2 row-gap-4">
+  {% for article in articles %}
+  <div class="col">
+    <div class="card shadow">
+      <div class="card-header">
+        <a href="{% url 'blog:blog_detail' article_id=article.id %}" class="text-decoration-none">{{ article.title }}</a>
+      </div>
+      <div class="card-body" style="height: 180px;">
+        <p class="card-text text-start">
+          
+          {{ article.content|striptags|truncatechars:220 }}
+        </p>
+
+      </div>
+      <div class="card-footer text-muted d-flex justify-content-between">
+        <div>
+          <img src="{% static 'image/logo.png' %}" alt="" height="25" width="25" class="rounded-circle">
+          {{ article.author.username }}
+        </div>
+        <div>
+          {{ article.category }} |
+          发布时间：{{ article.pub_time|date:'Y-m-d H:i' }}
+        </div>
+      </div>  
+    </div>
+
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

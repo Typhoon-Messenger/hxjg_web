@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'highlight/styles/github-dark.min.css' %}" class="">
+<script src="{% static 'highlight/highlight.min.js' %}"></script>
+{% endblock %}
+{% block main %}
+<p class="fs-3">{{ article.title }}</p>
+<hr>
+
+<div class="d-flex mb-3">
+    <div class="me-auto p-2">
+        <img src="{% static 'image/logo.png' %}" alt="" height="25" width="25" class="rounded-circle">
+        <span class="ms-2">{{ article.author }}</span>
+        <span class="ms-2">于</span>
+        <span class="ms-2">{{ article.pub_time|date:'Y年m月d日 H时i分' }}</span>
+        <span class="ms-2">发布</span>
+    </div>
+    <div class="p-2">
+        文章分类：
+        {{ article.category }}
+
+
+    </div>
+</div>
+
+<hr>
+<div class="py-2">
+    {{ article.content|safe }}
+</div>
+<hr>
+<div class="mt-3">
+    <h3>评论数量({{ article.comments.all|length }})</h3>
+    {% if user.is_authenticated %}
+    <form action="{% url 'blog:pub_comment' %}" method="POST">
+        {% csrf_token %}
+        <input type="hidden" value="{{ article.id }}" name="article_id">
+        <div class="mt-3">
+            <input type="text" class="form-control" placeholder="请输入评论内容" name="content">
+        </div>
+        <div class="text-end mt-3">
+            <button class="btn btn-primary">评论</button>
+        </div>
+    </form>
+    {% endif %}
+</div>
+<div class="mt-3">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item mb-0.1"></li>
+        {% for comment in article.comments.all %}
+        <li class="list-group-item mb-0.1">
+            <div class="d-flex justify-content-between">
+                <div class="user-info">
+                    <img src="{% static 'image/logo.png' %}" alt="" height="40" width="40" class="rounded-circle">
+                    <span class="ms-1">
+                        {{ comment.author.username }}
+                    </span>
+                </div>
+                <div class="create-time text-muted" style="line-height: 50px;">
+                    {{ comment.pub_time|date:'Y年m月d日 H时i分' }}
+                </div>
+            </div>
+            <div class="ms-2">{{ comment.content }}</div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<script>hljs.highlightAll();</script>
+{% endblock %}

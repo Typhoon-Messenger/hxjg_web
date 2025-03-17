@@ -1,0 +1,154 @@
+{% load static %}<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>BLOG</title>
+  <Link rel="stylesheet" href="{% static 'css/bt5/bootstrap.min.css' %}">
+  <Link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <Link rel="stylesheet" href="{% static 'css/wangEditor/style.css' %}">
+  <script src="{% static 'js/bt5/bootstrap.min.js' %}"></script>
+  <script src="{% static 'js/bt5/popper.min.js' %}"></script>
+  <script src="{% static 'js/wangEditor/index.js' %}"></script>
+</head>
+
+<body>
+  <header class="p-3 text-bg-light border-bottom mb-3">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+        <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+          <img src="{% static 'image/logo.png' %}" height="40">
+        </a>
+
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+          <li><a href="#" class="nav-link px-2 text-secondary">首页</a></li>
+          <li><a href="#" class="nav-link px-2 text-secondary">发布成果</a></li>
+        </ul>
+
+        <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
+          <input type="search" class="form-control" placeholder="搜索..." aria-label="Search">
+        </form>
+
+        <div class="text-end">
+          <button type="button" class="btn btn-outline-primary me-2">登录</button>
+          <button type="button" class="btn btn-primary">注册</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bg-white p-3 rounded">
+    <h1>规划成果</h1>
+    <div class="row row-cols-2 row-gap-4">
+      <div class="col">
+        <div class="card">
+          <div class="card-header">
+            <a href="blog/detail/3" class="text-decoration-none">孝昌县河山村村庄规划</a>
+          </div>
+          <div class="card-body" style="height: 180px;">
+            <p class="card-text">河山村位于小河镇西南部，2017年由原红河村、大山村2个村合并而成。
+              距镇区1.7公里、G4高速小河收费站2公里。东与菜联村隔环悟河相望，西北与河西村村接壤，南与卫店镇三湾村毗连。
+            </p>
+            <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+             <p>规划进度：50%</p>
+            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 50%"></div>
+            </div>
+          </div>
+          <div class="card-footer text-muted d-flex justify-content-between">
+            <div>
+              <img src="{% static 'image/logo.png' %}" alt="" height="25" width="25" class="rounded-circle">
+              华夏建规工作室
+            </div>
+            <div>
+              发布时间：2022年3月5日14:26:48
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--开始删除-->
+      <div class="col">
+        <div class="card">
+          <div class="card-header">
+            <a href="blog/detail/3" class="text-decoration-none">孝昌县河山村村庄规划</a>
+          </div>
+          <div class="card-body" style="height: 180px;">
+            <p class="card-text">河山村位于小河镇西南部，2017年由原红河村、大山村2个村合并而成。
+              距镇区1.7公里、G4高速小河收费站2公里。东与菜联村隔环悟河相望，西北与河西村村接壤，南与卫店镇三湾村毗连。
+            </p>
+            <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+             <p>规划进度：30%</p>
+            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 30%"></div>
+            </div>
+          </div>
+          <div class="card-footer text-muted d-flex justify-content-between">
+            <div>
+              <img src="{% static 'image/logo.png' %}" alt="" height="25" width="25" class="rounded-circle">
+              华夏建规工作室
+            </div>
+            <div>
+              发布时间：2022年3月5日14:26:48
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="card-header">
+            <a href="blog/detail/3" class="text-decoration-none">孝昌县河山村村庄规划</a>
+          </div>
+          <div class="card-body" style="height: 180px;">
+            <p class="card-text">河山村位于小河镇西南部，2017年由原红河村、大山村2个村合并而成。
+              距镇区1.7公里、G4高速小河收费站2公里。东与菜联村隔环悟河相望，西北与河西村村接壤，南与卫店镇三湾村毗连。
+            </p>
+            <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+             <p>规划进度：90%</p>
+            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="card-footer text-muted d-flex justify-content-between">
+            <div>
+              <img src="{% static 'image/logo.png' %}" alt="" height="25" width="25" class="rounded-circle">
+              华夏建规工作室
+            </div>
+            <div>
+              发布时间：2022年3月5日14:26:48
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="card-header">
+            <a href="blog/detail/3" class="text-decoration-none">孝昌县河山村村庄规划</a>
+          </div>
+          <div class="card-body" style="height: 180px;">
+            <p class="card-text">河山村位于小河镇西南部，2017年由原红河村、大山村2个村合并而成。
+              距镇区1.7公里、G4高速小河收费站2公里。东与菜联村隔环悟河相望，西北与河西村村接壤，南与卫店镇三湾村毗连。
+            </p>
+             <p>规划进度：100%</p>
+            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow=100" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="card-footer text-muted d-flex justify-content-between">
+            <div>
+              <img src="{% static 'image/logo.png' %}" alt="" height="25" width="25" class="rounded-circle">
+              华夏建规工作室
+            </div>
+            <div>
+              发布时间：2022年3月5日14:26:48
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--至此-->
+
+    </div>
+  </main>
+</body>
+
+</html>

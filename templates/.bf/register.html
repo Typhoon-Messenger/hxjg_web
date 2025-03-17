@@ -1,0 +1,78 @@
+<html>{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>注册</title>
+    <Link rel="stylesheet" href="{% static 'css/bt5/bootstrap.min.css' %}">
+    <Link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <Link rel="stylesheet" href="{% static 'css/wangEditor/style.css' %}">
+    <script src="{% static 'js/bt5/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/bt5/popper.min.js' %}"></script>
+    <script src="{% static 'js/wangEditor/index.js' %}"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册</title>
+</head>
+
+<body>
+    <header class="p-3 text-bg-light border-bottom mb-3">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+                    <img src="{% static 'image/logo.png' %}" height="40">
+                </a>
+
+                <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                    <li><a href="#" class="nav-link px-2 text-secondary">首页</a></li>
+                    <li><a href="#" class="nav-link px-2 text-secondary">发布成果</a></li>
+                </ul>
+
+                <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
+                    <input type="search" class="form-control" placeholder="搜索..." aria-label="Search">
+                </form>
+
+                <div class="text-end">
+                    <button type="button" class="btn btn-outline-primary me-2">登录</button>
+                    <button type="button" class="btn btn-primary">注册</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container bg-white p-3 rounded">
+        <div style="max-width: 330px;" class="m-auto">
+            <h1>请注册</h1>
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="mb-2">
+                    <label for="">用户名</label>
+                    <input class="form-control" type="text" placeholder="请输入用户名..." name="username">
+                </div>
+                <div class="mb-2">
+                    <label for="">邮箱</label>
+                    <input class="form-control" type="email" placeholder="请输入邮箱..." name="email">
+                </div>
+                <div class="mb-2">
+                    <label>验证码</label>
+                    <div class="input-group">
+                        <input type="text" name="captcha" class="form-control" placeholder="请输入验证码..."
+                            aria-label="Recipient's username" aria-describedby="button-addon2">
+                        <button class="btn btn-outline-secondary" type="button">获取验证码</button>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label for="">密码</label>
+                    <input class="form-control" type="password" placeholder="请输入密码..." name="password">
+                </div>
+
+
+
+                <button class="btn btn-primary w-100" type="submit">注册</button>
+            </form>
+        </div>
+
+    </main>
+</body>
+
+</html>

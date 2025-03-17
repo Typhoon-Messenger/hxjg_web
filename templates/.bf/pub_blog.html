@@ -1,0 +1,101 @@
+{% load static %}<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>BLOG</title>
+    <Link rel="stylesheet" href="{% static 'css/bt5/bootstrap.min.css' %}">
+    <Link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <Link rel="stylesheet" href="{% static 'css/wangEditor/style.css' %}">
+    <script src="{% static 'js/bt5/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/bt5/popper.min.js' %}"></script>
+    <script src="{% static 'js/wangEditor/index.js' %}"></script>
+    <script src="{% static 'js/pub_blog.js' %}"></script>
+</head>
+
+<body>
+    <header class="p-3 text-bg-light border-bottom mb-3">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+                    <img src="{% static 'image/logo.png' %}" height="40">
+                </a>
+
+                <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                    <li><a href="#" class="nav-link px-2 text-secondary">首页</a></li>
+                    <li><a href="#" class="nav-link px-2 text-secondary">发布成果</a></li>
+                </ul>
+
+                <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
+                    <input type="search" class="form-control" placeholder="搜索..." aria-label="Search">
+                </form>
+
+                <div class="text-end">
+                    <button type="button" class="btn btn-outline-primary me-2">登录</button>
+                    <button type="button" class="btn btn-primary">注册</button>
+                </div>
+            </div>
+        </div>
+        <style>
+            #editor—wrapper {
+                border: 1px solid #ccc;
+                z-index: 100;
+                /* 按需定义 */
+            }
+
+            #toolbar-container {
+                border-bottom: 1px solid #ccc;
+            }
+
+            #editor-container {
+                height: 500px;
+            }
+        </style>
+    </header>
+    <main class="container bg-white p-3 rounded">
+        <h1>发布成果</h1>
+        <div class="mt-3">
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-lable">标题</label>
+                    <input type="text" name="title" class="form-control mt-1" placeholder="请输入标题">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-lable">分类</label>
+                    <select class="form-select mt-1" aria-label="Default select example" name="planning_level">
+                        <option selected>请选择规划级别</option>
+                        <option value="1">国家级</option>
+                        <option value="2">省级</option>
+                        <option value="3">市级</option>
+                        <option value="4">县级</option>
+                        <option value="5">乡镇级</option>
+                    </select>
+
+                    <select class="form-select mt-3" aria-label="Default select example" name="planning_type">
+                        <option selected>请选择规划类型</option>
+                        <option value="1">总体规划</option>
+                        <option value="2">详细规划</option>
+                        <option value="3">专项规划</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-lable">内容</label>
+                    <div id="editor—wrapper">
+                        <div id="toolbar-container"><!-- 工具栏 --></div>
+                        <div id="editor-container"><!-- 编辑器 --></div>
+                    </div>
+                </div>
+
+                <div class="mb-3 text-end">
+                    <button class="btn btn-primary">发布</button>
+                </div>
+            </form>
+
+        </div>
+
+    </main>
+</body>
+
+</html>
