@@ -1,0 +1,10 @@
+*.py            linguist-language=Python
+*.pyx           linguist-language=Python
+*.pxd           linguist-language=Python
+*.pyi           linguist-language=Python
+
+*.html          linguist-vendored
+*.css           linguist-vendored
+*.scss          linguist-vendored
+*.js            linguist-vendored
+*.ts            linguist-vendored
